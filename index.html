@@ -7,23 +7,46 @@
     <meta content="A W.I.P. recreation of the Xbox 360 Metro dashboard in a website." property="og:description" />
     <meta content="https://minecraftermodder.github.io/Metro-Dashboard/" property="og:url" />
     <meta content="#108710" data-react-helmet="true" name="theme-color" />
-    <meta property="og:image" content="assets/metro/favicon.png" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/MinecrafterModder/Metro-Dashboard/refs/heads/main/assets/metro/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
     <style>
       html {
         background: linear-gradient(to bottom, #444444, #AAAAAA, #CCCCCC, #999999);
+        min-height: 100vh;
       }
       body {
         margin: 0;
         user-select: none;
-        -webkit-user-select: none;
+      }
+      .nav {
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+        margin-top: 125px;
+      }
+      .nav a {
+        font-size: 25px;
+        letter-spacing: 1px;
+        text-decoration: none;
+        color: #9C9C9C;
+        font-family: "Segoe UI", "Open Sans";
+      }
+      .nav a.active {
+        color: white;
+        text-shadow: 0px 1px 2.5px #00000080;
+      }
+      .gridbody {
+        display: flex;
+        justify-content: center;
+        margin-top: 25px;
       }
       .grid {
         display: flex;
         flex-direction: column;
         gap: 5px;
         justify-content: center;
-        align-items: center;
-        min-height: 100vh;
       }
       .gridrow {
         display: flex;
@@ -35,7 +58,6 @@
         height: 125px;
         width: 175px;
         flex-direction: column;
-        box-shadow: 0px 0px 0px #000000BF;
         transition: transform .2s, box-shadow .2s;
         cursor: pointer;
         text-decoration: none;
@@ -55,7 +77,6 @@
         height: 125px;
         width: 200px;
         flex-direction: column;
-        box-shadow: 0px 0px 0px #000000BF;
         transition: transform .2s, box-shadow .2s;
         cursor: pointer;
         text-decoration: none;
@@ -78,33 +99,41 @@
         margin-left: 10px;
         margin-bottom: 5px;
         color: white;
-        font-family: "Segoe UI";
+        font-family: "Segoe UI", "Open Sans";
         letter-spacing: 1px;
       }
     </style>
   </head>
   <body>
-    <div class="grid">
-      <audio id="hover">
-        <source src="assets\metro\buttonmove.wav"></source>
-      </audio>
-      <div class="gridrow">
-        <a class="gridbutton"><img src="assets/metro/opentray.png" draggable="false"/><span>Open Tray</span></a>
-        <a class="longgridbutton"><img src="assets/metro/gold.png" draggable="false"/><span>Gold</span></a>
-        <a class="longgridbutton"><img src="assets/metro/gold.png" draggable="false"/><span>Gold</span></a>
-        <a class="gridbutton" href="https://bing.com"><img src="assets/metro/search.png" draggable="false"/><span>Search</span></a>
-      </div>
-      <div class="gridrow">
-        <a class="gridbutton"><img src="assets/metro/mypins.png" draggable="false"/><span>My Pins</span></a>
-        <a class="longgridbutton"><img src="assets/metro/gold.png" draggable="false"/><span>Gold</span></a>
-        <a class="longgridbutton"><img src="assets/metro/gold.png" draggable="false"/><span>Gold</span></a>
-        <a class="gridbutton"><img src="assets/metro/needhelp.png" draggable="false"/><span>Need Help?</span></a>
-      </div>
-      <div class="gridrow">
-        <a class="gridbutton"><img src="assets/metro/recent.png" draggable="false"/><span>Recent</span></a>
-        <a class="longgridbutton"><img src="assets/metro/moviestv.png" draggable="false"/><span>Movies & TV</span></a>
-        <a class="longgridbutton"><img src="assets/metro/myapps.png" draggable="false"/><span>My Apps</span></a>
-        <a class="gridbutton"><img src="assets/metro/mygames.png" draggable="false"/><span>My Games</span></a>
+    <div class="nav">
+      <a href="#search">search</a>
+      <a class="active" href="#home">home</a>
+      <a href="#social">social</a>
+      <a href="#games">games</a>
+      <a href="#moviestv">movies & tv</a>
+      <a href="#apps">apps</a>
+      <a href="#settings">settings</a>
+    </div>
+    <div class="gridbody">
+      <div class="grid">
+        <div class="gridrow">
+          <a class="gridbutton"><img src="assets/metro/opentray.png" draggable="false"/><span>Open Tray</span></a>
+          <a class="longgridbutton"><img src="assets/metro/gold.png" draggable="false"/><span>Gold</span></a>
+          <a class="longgridbutton"><img src="assets/metro/gold.png" draggable="false"/><span>Gold</span></a>
+          <a class="gridbutton" href="https://bing.com"><img src="assets/metro/search.png" draggable="false"/><span>Search</span></a>
+        </div>
+        <div class="gridrow">
+          <a class="gridbutton"><img src="assets/metro/mypins.png" draggable="false"/><span>My Pins</span></a>
+          <a class="longgridbutton"><img src="assets/metro/gold.png" draggable="false"/><span>Gold</span></a>
+          <a class="longgridbutton"><img src="assets/metro/gold.png" draggable="false"/><span>Gold</span></a>
+          <a class="gridbutton"><img src="assets/metro/needhelp.png" draggable="false"/><span>Need Help?</span></a>
+        </div>
+        <div class="gridrow">
+          <a class="gridbutton"><img src="assets/metro/recent.png" draggable="false"/><span>Recent</span></a>
+          <a class="longgridbutton"><img src="assets/metro/moviestv.png" draggable="false"/><span>Movies & TV</span></a>
+          <a class="longgridbutton"><img src="assets/metro/myapps.png" draggable="false"/><span>My Apps</span></a>
+          <a class="gridbutton"><img src="assets/metro/mygames.png" draggable="false"/><span>My Games</span></a>
+        </div>
       </div>
     </div>
   </body>
